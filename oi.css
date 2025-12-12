@@ -1,0 +1,9 @@
+@media screen and (max-width: 730px){
+    
+    main{
+        width: 90%;
+        margin: 0 auto;
+        margin-top: 6%;
+        transition: 0.5s;
+    }
+}

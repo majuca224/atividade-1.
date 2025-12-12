@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pilas Convertidas</title>
+</head>
+<body>
+<h2>Conversor Pilas Convertidas</h2>
+
+<!-- Campo para digitar o valor -->
+Valor: <input id="v" type="number"><br>
+
+<!-- Seleção da moeda de origem -->
+Origem: 
+<select id="o">
+<option>BRL</option>
+<option>USD</option>
+<option>EUR</option>
+</select><br>
+
+<!-- Seleção da moeda de destino -->
+Destino: 
+<select id="d">
+<option>BRL</option>
+<option>USD</option>
+<option>EUR</option>
+</select><br>
+
+<!-- Botão para executar a conversão -->
+<button onclick="c()">Converter</button>
+
+<!-- Div para mostrar o resultado -->
+<div id="r"></div>
+
+<script>
+// Objeto com as taxas fixas de conversão
+const t = {
+    BRL: {USD:0.2, EUR:0.17},
+    USD: {BRL:5.5, EUR:0.88},
+    EUR: {BRL:6, USD:1.13}
+};
+
+// Função que realiza a conversão
+function c() {
+    // Pega os valores digitados pelo usuário
+    let v = parseFloat(document.getElementById("v").value),
+        o = document.getElementById("o").value,
+        d = document.getElementById("d").value,
+        r = document.getElementById("r");
+
+    // Valida se o valor é maior que zero
+    if(isNaN(v) || v <= 0) { 
+        r.innerHTML = "Valor deve ser maior que zero"; 
+        return;
+    }
+
+    // Verifica se a moeda de origem e destino são diferentes
+    if(o === d) { 
+        r.innerHTML = "Moedas iguais não podem"; 
+        return;
+    }
+
+    // Calcula o resultado da conversão
+    let tx = t[o][d],
+        res = (v*tx).toFixed(2),
+        lst = "";
+
+    // Gera lista de conversão de 1 a 10 unidades
+    for(let i=1; i<=10; i++) 
+        lst += `${i} ${o} = ${(i*tx).toFixed(2)} ${d}<br>`;
+
+    // Mostra o resultado e a lista na página
+    r.innerHTML = `${v} ${o} = ${res} ${d}<br><br>${lst}`;
+}
+</script>
+</body>
+</html>
